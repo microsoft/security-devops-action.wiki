@@ -47,3 +47,11 @@ guardian configure -t binskim
 ```
 guardian run -c binskim
 ```
+
+# Setup analyzers
+
+The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
+
+## Creating a `.gdnconfig` file
+
+To gain control over what and how the analyzers run, MSDO takes can take an input `config` json file (`*.gdnconfig`).

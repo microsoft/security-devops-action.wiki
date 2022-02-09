@@ -27,6 +27,11 @@ guardian run [-p Microsoft]
 guardian run -p GitHub
 ```
 
+**Run MSDO with only Infrastructure as Code analyzers**
+```
+guardian run --categories IaC
+```
+
 # Advanced Commands
 
 Each stage of `guardian run` can be executed independently. To see what commands are available, check the command line help.

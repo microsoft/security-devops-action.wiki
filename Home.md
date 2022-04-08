@@ -41,7 +41,6 @@ steps:
 
 1. [Bandit](#Bandit-options)
 1. [BinSkim](#BinSkim-options)
-1. [CredScan](#CredScan-options)
 1. [ESLint](#ESLint-options)
 1. [TemplateAnalyzer](#TemplateAnalyzer-options)
 1. [Terrascan](#Terrascan-options)
@@ -73,7 +72,7 @@ Bandit is a tool designed to find common security issues in Python code. To do t
         "ContextLines": "",
         "ConfigFile": "",
         "Profile": "",
-        "Tests": B102 B110 B112 B303 B304 B312 B321 B324 B413 B501 B502 B503 B504 B505,
+        "Tests": ["B102", "B110", "B112", "B303", "B304", "B312", "B321", "B324", "B413", "B501", "B502", "B503", "B504", "B505"],
         "SkippedTests": "",
         "SeverityLevel": "",
         "ConfidenceLevel": "",
@@ -192,65 +191,12 @@ A portable executable scanner that validates compiler/linker settings and other 
 | SarifOutputVersion | GDN_BINSKIM_SARIFOUTPUTVERSION | The SARIF version of the output log file. Valid values are OneZeroZero and Current. |
 | Threads | GDN_BINSKIM_THREADS | A count of threads that should be used for multithreaded operations. |
 
-## CredScan options
-
-**Short description:**  
-A regular expression tool for finding credentials.
-
-### CredScan gdnconfig sample
-
-```json
-{
-  "tools": [
-    {
-      "tool": {
-        "name": "CredScan",
-        "version": "Latest"
-      },
-      "arguments": {
-        "TargetDirectory": "$(Credscan.DefaultTargetDirectory)",
-        "SearcherPath": "",
-        "OutputFile": "",
-        "OutputType": "pre",
-        "BatchSize": "",
-        "SuppressAsError": "true",
-        "SuppressionsPath": "",
-        "Triage": "",
-        "Verbose": "",
-        "ConfigOverrides": "",
-        "DebugMode": "",
-        "FolderSuppression": "",
-        "Help": ""
-      }
-    }
-  ]
-}
-```
-
-### CredScan Environment Variables
-
-| Argument name | Environment variable name | Description |
-| --- | --- | --- |
-| TargetDirectory | GDN_CREDSCAN_TARGETDIRECTORY | Specifies the target directory or the tsv file to scan. |
-| SearcherPath | GDN_CREDSCAN_SEARCHERPATH | Specifies one or more full path name of the searcher definition XML or Json files separated by comma. |
-| OutputFile | GDN_CREDSCAN_OUTPUTFILE | Specifies the full path name of the output file. |
-| OutputType | GDN_CREDSCAN_OUTPUTTYPE | Specifies the output file format. |
-| BatchSize | GDN_CREDSCAN_BATCHSIZE | Specify the number of concurrent threads to be used to run Credential Scanner. |
-| SuppressAsError | GDN_CREDSCAN_SUPPRESSASERROR | Suppressed matches will be output to [-O]-matches.[-f] rather than the default suppressed output file [-O]-suppressed.[-f] [Default='False'] |
-| SuppressionsPath | GDN_CREDSCAN_SUPPRESSIONSPATH | Specifies the full path name of the suppressions json file. [Default='[-I]\CredScanSuppressions.json'] |
-| Triage | GDN_CREDSCAN_TRIAGE | Show matching details for triaging. [Default='False'] |
-| Verbose | GDN_CREDSCAN_VERBOSE | Output verbose information. [Default='False'] |
-| ConfigOverrides | GDN_CREDSCAN_CONFIGOVERRIDES | Specifies a list of CredentialScanner.config appSettings overrides (e.g. FollowDirectorySymLink=true or RegexMatchTimeoutInSeconds=60') . |
-| DebugMode | GDN_CREDSCAN_DEBUGMODE | Run in debug mode (i.e. allows folder-level suppression). [Default='False'] |
-| FolderSuppression | GDN_CREDSCAN_FOLDERSUPPRESSION | Enable folder-level suppression (only takes effect in debug mode). [Default='False'] |
-| Help | GDN_CREDSCAN_HELP | Outputs command line help information for the CredScan CLI. |
-
 ## ESLint options
 
 **Short description:**  
 An extensible open source JavaScript linting utility used to find problematic patterns or code that doesn't adhere to certain guidelines
 
-### ESLint gdnconfig sample
+### ESLint gdnconfig sample (Windows defaults)
 
 ```json
 {
@@ -265,7 +211,7 @@ An extensible open source JavaScript linting utility used to find problematic pa
         "ResolvePluginsRelativeTo": "",
         "ConfigurationFile": "$(SDLRequiredConfigurationFile)",
         "Environments": "",
-        "Extensions": .js .ts,
+        "Extensions": [".js", ".ts"],
         "Globals": "",
         "Parser": "",
         "ParserOptions": "",
@@ -282,7 +228,7 @@ An extensible open source JavaScript linting utility used to find problematic pa
         "MaxWarnings": "",
         "ExitOnFatalError": "",
         "OutputFile": "",
-        "OutputFormat": "$(InstallDirectory)\node_modules\@microsoft\eslint-formatter-sarif\sarif.js",
+        "OutputFormat": "$(InstallDirectory)\\node_modules\\@microsoft\\eslint-formatter-sarif\\sarif.js",
         "DisableInlineConfig": "",
         "ReportUnusedDisableDirectives": "",
         "Cache": "",
@@ -338,7 +284,7 @@ Scans ARM templates for security misconfigurations
 **Long description:**  
 TemplateAnalyzer provides a simple and extensible solution to improve the security of your Azure resources before deployment and ensures your ARM templates follow best practices.
 
-### TemplateAnalyzer gdnconfig sample
+### TemplateAnalyzer gdnconfig sample (Windows defaults)
 
 ```json
 {
@@ -353,7 +299,7 @@ TemplateAnalyzer provides a simple and extensible solution to improve the securi
         "AnalyzeTemplate": "",
         "ParametersFilePath": "",
         "ReportFormat": "sarif",
-        "OutputFilePath": "$(WorkingDirectory)\report.sarif",
+        "OutputFilePath": "$(WorkingDirectory)\\report.sarif",
         "Help": ""
       }
     }
@@ -466,7 +412,7 @@ A security analysis tool for containers.
 **Long description:**  
 A Simple and Comprehensive Vulnerability Scanner for Containers and other Artifacts.
 
-### Trivy gdnconfig sample
+### Trivy gdnconfig sample (Windows defaults)
 
 ```json
 {
@@ -483,7 +429,7 @@ A Simple and Comprehensive Vulnerability Scanner for Containers and other Artifa
         "Quiet": "",
         "Debug": "",
         "CacheDirectory": "",
-        "OutputTemplate": "@$(InstallDirectory)\tools\sarif.tpl",
+        "OutputTemplate": "@$(InstallDirectory)\\tools\\sarif.tpl",
         "TableFormat": "template",
         "ImagePath": "",
         "Severities": "",

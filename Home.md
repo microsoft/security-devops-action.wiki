@@ -4,7 +4,7 @@
 
 The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
 
-## Tool options
+<h2>Tool options</h2>
 
 This section contains all of the direct input options to tools (aka. analyzers).
 
@@ -17,7 +17,7 @@ There are a few ways configure tool inputs:
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
 
-### GitHub Action variables
+<h3>GitHub Action variables</h3>
 
 To configure a tool input on the action, use `env` on the action:
 
@@ -54,7 +54,7 @@ Security oriented static analyser for python code.
 **Long description:**  
 Bandit is a tool designed to find common security issues in Python code. To do this, Bandit processes each file, builds an AST from it, and runs appropriate plugins against the AST nodes. Once Bandit has finished scanning all the files, it generates a report.
 
-### Bandit gdnconfig sample
+<h3>Bandit gdnconfig sample</h3>
 
 ```json
 {
@@ -93,7 +93,7 @@ Bandit is a tool designed to find common security issues in Python code. To do t
 }
 ```
 
-### Bandit Environment Variables
+<h3>Bandit Environment Variables</h3>
 
 | Argument name | Environment variable name | Description |
 | --- | --- | --- |

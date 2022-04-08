@@ -34,7 +34,7 @@ Here' an example action to configure the targets CLI option for eslint:
 steps:
 - uses: microsoft/security-devops-action
   env:
-    eslint_targets: '**/*.js'
+    GDN_ESLINT_TARGETS: '**/*.js'
 ```
 
 ## Table of contents

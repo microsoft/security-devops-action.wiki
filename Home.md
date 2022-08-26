@@ -17,24 +17,62 @@ There are a few ways configure tool inputs:
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
 
-<h3>GitHub Action variables</h3>
+<h3>How to configure tools in GitHub</h3>
 
-To configure a tool input on the action, use `env` on the action:
+Tool variables can be set within [GitHub Workflows](https://docs.github.com/en/get-started/getting-started-with-git/git-workflows).
 
+They can be set as top level environment variables in the build:
+```yaml
+env:
+  <key>: '<value>'
+
+job:
+  ...
+```
+
+Or on the action itself.
 ```yaml
 steps:
 - uses: microsoft/security-devops-action
   env:
-    <environment variable name>: '<your value>'
+    <key>: '<value>'
 ```
 
 Here' an example action to configure the targets CLI option for eslint:
-
 ```yaml
 steps:
 - uses: microsoft/security-devops-action
   env:
-    GDN_ESLINT_TARGETS: '**/*.js'
+    eslint_targets: '**/*.js'
+```
+
+<h3>How to configure tools in Azure DevOps</h3>
+
+Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
+
+They can be set as top level environment variables in the build:
+```yaml
+variables:
+  <key>: '<value>'
+
+job:
+  ...
+```
+
+Or on the build task itself.
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps
+  env:
+    <key>: '<value>'
+```
+
+Here' an example action to configure the targets CLI option for eslint:
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps
+  env:
+    eslint_targets: '**/*.js'
 ```
 
 ## Table of contents

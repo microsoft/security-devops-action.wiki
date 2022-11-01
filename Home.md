@@ -336,8 +336,8 @@ TemplateAnalyzer provides a simple and extensible solution to improve the securi
         "AnalyzeDirectory": "$(WorkingDirectory)",
         "AnalyzeTemplate": "",
         "ParametersFilePath": "",
-        "ReportFormat": "sarif",
-        "OutputFilePath": "$(WorkingDirectory)\\report.sarif",
+        "Verbose": "true",
+        "IncludeNonSecurityRules": "true",
         "Help": ""
       }
     }
@@ -352,8 +352,8 @@ TemplateAnalyzer provides a simple and extensible solution to improve the securi
 | AnalyzeDirectory | GDN_TEMPLATEANALYZER_ANALYZEDIRECTORY | Recursively searches for and analyzes all ARM templates in a directory with the set of preconfigured rules |
 | AnalyzeTemplate | GDN_TEMPLATEANALYZER_ANALYZETEMPLATE | Analyzes an ARM template with the set of preconfigured rules |
 | ParametersFilePath | GDN_TEMPLATEANALYZER_PARAMETERSFILEPATH | File path of parameters file to use when scanning a template (optional) |
-| ReportFormat | GDN_TEMPLATEANALYZER_REPORTFORMAT | Report format (console, sarif) |
-| OutputFilePath | GDN_TEMPLATEANALYZER_OUTPUTFILEPATH | Output file path for report |
+| Verbose | GDN_TEMPLATEANALYZER_VERBOSE | Shows details about the analysis |
+| IncludeNonSecurityRules | GDN_TEMPLATEANALYZER_INCLUDENONSECURITYRULES | Run all the rules against the templates, including non-security rules |
 | Help | GDN_TEMPLATEANALYZER_HELP | Output command line help information for the Template BPA CLI |
 
 ## Terrascan options

@@ -62,7 +62,7 @@ job:
 Or on the build task itself.
 ```yaml
 steps:
-- with: MicrosoftSecurityDevOps
+- with: MicrosoftSecurityDevOps@1
   env:
     <key>: '<value>'
 ```
@@ -70,7 +70,7 @@ steps:
 Here' an example action to configure the targets CLI option for eslint:
 ```yaml
 steps:
-- with: MicrosoftSecurityDevOps
+- with: MicrosoftSecurityDevOps@1
   env:
     eslint_targets: '**/*.js'
 ```

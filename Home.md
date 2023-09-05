@@ -1,5 +1,136 @@
 **Microsoft Security DevOps (MSDO)** is a command line application which integrates static analysis tools into the development cycle. MSDO installs, configures and runs the latest versions of static analysis tools (including, but not limited to, SDL/security and compliance tools). MSDO is data-driven with portable configurations that enable deterministic execution across multiple environments. For tools that output results in or MSDO can convert their results to [SARIF](https://github.com/sarif-standard), MSDO imports into a normalized file database for seamlessly reporting and responding to results across tools, such as forcing build breaks.
 
+# How to configure Microsoft Security DevOps(MSDO) commands
+
+
+This section contains all of the direct input options to MSDO.
+
+
+There are a few ways to configure MSDO:
+
+
+1. Passing Cli arguments either on the command line or through the varions integrated interfaces (AzDO, GitHub, etc.)
+    1. Easiest and most accessible way
+    1. Great for reuse between team members and local/remote runs
+1. Using **environment variables**
+    1. Great for quick configurations in build pipelines
+    1. They follow the format `[GDN_]<CommandName>_<ArgumentId>`, where `GDN_` is optional and `CommandName` and `ArgumentId` are defined by the MSDO Cli specification.
+
+
+### GitHub variables
+
+
+Command Option variables can be set within a [GitHub Workflow](https://docs.github.com/en/get-started/getting-started-with-git/git-workflows).
+
+
+They can be set as top level environment variables in the build:
+```yaml
+env:
+  <key>: '<value>'
+
+
+job:
+  ...
+```
+
+
+Or on the action itself.
+```yaml
+steps:
+- uses: microsoft/security-devops-action
+  env:
+    <key>: '<value>'
+```
+
+
+Here is an example action to configure the output-baseline option for the Run command:
+```yaml
+steps:
+- uses: microsoft/security-devops-action
+  env:
+    gdn_run_outputbaseline: '<filePath>'
+```
+
+
+### Azure DevOps variables
+
+
+Command Option variables can be set within a [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
+
+
+They can be set as top level environment variables in the build:
+```yaml
+variables:
+  <key>: '<value>'
+
+
+job:
+  ...
+```
+
+
+Or on the build task itself.
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps
+  env:
+    <key>: '<value>'
+```
+
+
+Here is an example action to configure the output-baseline option for the Run command:
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps
+  env:
+    gdn_run_outputbaseline: '<filePath>'
+```
+
+### Environment Variables
+
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| --auto | GDN_RUN_AUTO | Automatically detect what tools are applicable and then included. |
+| --config | GDN_RUN_CONFIG | A path to a MSDO run config file that points to the tools and command line options to run. Any number of space-delimited configs may be specified. |
+| --tool | GDN_RUN_TOOL | The name of a MSDO tool or the path to a tool configuration file to run an analysis tool. The run config info will be generated using the tool configuration's required inputs defaults. Any number of space-delimited tools may be specified. |
+| --analyze-fast | GDN_RUN_ANALYZEFAST | (Optional) Fail the entire job after one analyzer failure and do not continue to run other analyzers. Default: false |
+| --break-fast | GDN_RUN_BREAKFAST | (Optional) Break will stop and return after finding the first breaking result. The --update-baseline and --export-breaking-results-to-file options are incompatible with this option. Default: false |
+| --break-tool | GDN_RUN_BREAKTOOL | A filter in the format toolName:severity that will restrict break to specified tools only. Any number of space-delimited tool:severity pairs may be specified. |
+| --no-baseline | GDN_RUN_NOBASELINE | Will not allow the use of any baselines including the default baseline (in the .gdn/.gdnbaselines file). Default is false. |
+| --baseline | GDN_RUN_BASELINE | The baseline(s) to use for the break method. Any number of space-delimited baselines may be specified. Any baselined (and un-expired) results will not cause a break. |
+| --baseline-file | GDN_RUN_BASELINEFILE | The baseline file(s) to load baselines from. Use absolute paths, or file names(under the Processed Results Folder). Multiple entries supported. Extension can be ommited (will always be set to gdnbaseline). If --baseline is used but not --baseline-file, the default baseline file will be used (.gdnbaselines under the .gdn folder). |
+| --no-suppressions | GDN_RUN_NOSUPPRESSIONS | Will not allow the use of any suppressions including the default suppression set (in the .gdn/.gdnsuppress file). Default is false. |
+| --disregard-tool-suppressions | GDN_RUN_DISREGARDTOOLSUPPRESSIONS | Will disregard suppressions recorded by the tools in the result logs. This system is independent of MSDO suppressions. Default is false. |
+| --suppression-set | GDN_RUN_SUPPRESSIONSET | The suppression set(s) to use for the break method.  Any number of space-delimited suppresion sets may be specified. Any suppresed (and un-expired) results will not cause a break. |
+| --suppression-file | GDN_RUN_SUPPRESSIONFILE | The suppression file(s) to load suppressions from. Use absolute paths, or file names(under the Processed Results Folder). Multiple entries supported. Extension can be ommited (will always be set to gdnsuppress). If --suppression-set is used but not --suppression-file, the default suppression file will be used (.gdnsuppress under the .gdn folder). |
+| --disable-flighting | GDN_RUN_DISABLEFLIGHTING | Disable flighting of rules. In-flight rules will show a message but will not break. When this option is enabled, all rules will break as usual. |
+| --preview-flighting | GDN_RUN_PREVIEWFLIGHTING | Preview rules behavior on a specific date. In flight rules will break if specified date is set after expiration date. Format ISO-8601 yyyy-mm-dd |
+| --policy | GDN_RUN_POLICY | The name of the policy to install and use. |
+| --policy-file-path | GDN_RUN_POLICYFILEPATH | The file path to a MSDO Policy file to use. |
+| --min-severity | GDN_RUN_MINSEVERITY | The name of the minimum severity level to break on. Any results in this severity or ranked as more severe will cause a break. |
+| --update-baseline | GDN_RUN_UPDATEBASELINE | (Alias for --output-baseline) Specify the name of a baseline to be created or updated with the breaking results. If update-baseline-file is not specified, then the file .gdnbaselines(under the .gdn folder) will be used.This does not affect the return value of break.The --fast option prevents this option. |
+| --output-baseline | GDN_RUN_OUTPUTBASELINE | (Alias for --update-baseline) Specify the name of a baseline to be created or updated with the breaking results. If output-baseline-file is not specified, then the file .gdnbaselines(under the .gdn folder) will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-baseline-file | GDN_RUN_OUTPUTBASELINEFILE | Specify the name or full path of a baseline file to create/update a baseline with the breaking results. If output-baseline is not specified, the name 'default' will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-suppression-set | GDN_RUN_OUTPUTSUPPRESSIONSET | Specify the name of a suppression set to be created or updated with the breaking results. If output-suppression-file is not specified, then the file .gdnsuppress(under the .gdn folder) will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-suppression-file | GDN_RUN_OUTPUTSUPPRESSIONFILE | Specify the name or full path of a suppression file to create/update a suppression set with the breaking results. If output-suppression-set is not specified, the name 'default' will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --export-breaking-results-to-file | GDN_RUN_EXPORTBREAKINGRESULTSTOFILE | Exports the breaking results to a file. Format is determined from the extension. Available formats: csv, tsv, html, sarif. For any other extension, sarif format will be chosen. If this option isn't set, export goes to the logger. The --fast option prevents all exporting. |
+| --target-root | GDN_RUN_TARGETROOT | The possible root folder of your scan targets. Any number of space-delimited paths may be specified. Process will use these paths to calculate the relative path of your targets. The shortest relative path will be chosen. The relative path is used as part of the signature that allows the unique identification of results. |
+| --languages | GDN_RUN_LANGUAGES | Only run applicable tools for the specified languages. Any number of space-delimited languages may be specified. |
+| --categories | GDN_RUN_CATEGORIES | Only run applicable tools of the specified category: secrets, code, artifacts, IaC, containers. Any number of space-delimited categories may be specified. |
+| --github | GDN_RUN_GITHUB | When outputting a SARIF file, make the SARIF compliant with GitHub's code scanning requirements |
+| --save-command-options | GDN_RUN_SAVECOMMANDOPTIONS | Will save options used to run commands (break, run, analyze and publish are supported) in .gdn/o folder for purpose of configuration validation. Default: false |
+| --working-directory | GDN_RUN_WORKINGDIRECTORY | The working directory from which to execute MSDO. |
+| --settings-file | GDN_RUN_SETTINGSFILE | Path to the settings file to use. This will override all other global or local settings. |
+| --logger | GDN_RUN_LOGGER | The name of the loggers to use. Values: Console, File. File requires --logger-filepath to be set one or more times. |
+| --logger-filepath | GDN_RUN_LOGGERFILEPATH | One or more file paths to write log output to. Does not require --logger file to work. |
+| --logger-level | GDN_RUN_LOGGERLEVEL | Sets the minimum log output level that will be printed to console. Values: Trace, Verbose, Standard, Warning, Error. |
+| --logger-timestamp | GDN_RUN_LOGGERTIMESTAMP | Prefix logger messages with a formatted UTC timestamp [YYYY-MM-ddTHH:mm:ss.fff]. Example [2018-03-20T21:41:59.998] Running Microsoft MSDO... |
+| --logger-show-level | GDN_RUN_LOGGERSHOWLEVEL | Prefix logger messages with the logger level name of the message [{LoggerLevel}]. Example [Warning] Microsoft MSDO partially succeeded. |
+| --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
+| --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
+| --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
+
 # How to configure analyzers
 
 The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target. 

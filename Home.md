@@ -77,6 +77,14 @@ steps:
     <key>: '<value>'
 ```
 
+## Top-level options
+
+The following **GDN_RUN_** options are pending release and can be referenced from the `release/vNext` branch:
+```yaml
+- uses:microsoft/security-devops-action@release/vNext
+  env:
+    gdn_run_...: '<value>'
+```
 
 Here is an example action to configure the output-baseline option for the Run command:
 ```yaml

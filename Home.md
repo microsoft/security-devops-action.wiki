@@ -2,6 +2,12 @@
 
 # How to configure Microsoft Security DevOps(MSDO) commands
 
+The following **GDN_RUN_** options are pending release and can be referenced from the `release/vNext` branch:
+```yaml
+- uses:microsoft/security-devops-action@release/vNext
+  env:
+    gdn_run_...: '<value>'
+```
 
 This section contains all of the direct input options to MSDO.
 
@@ -75,15 +81,6 @@ steps:
 - with: MicrosoftSecurityDevOps
   env:
     <key>: '<value>'
-```
-
-## Top-level options
-
-The following **GDN_RUN_** options are pending release and can be referenced from the `release/vNext` branch:
-```yaml
-- uses:microsoft/security-devops-action@release/vNext
-  env:
-    gdn_run_...: '<value>'
 ```
 
 Here is an example action to configure the output-baseline option for the Run command:

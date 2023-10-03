@@ -2,6 +2,22 @@
 
 # How to configure Microsoft Security DevOps(MSDO) commands
 
+### MSDO Action Configuration
+
+```yaml
+steps:
+ - name: Run Microsoft Security DevOps Analysis
+   uses: microsoft/security-devops-action@v1
+   id: msdo
+   with:
+   # command: 'run' | 'pre-job' | 'post-job'. Optional. The command to run. Default: run
+   # config: string. Optional. A file path to an MSDO configuration file ('*.gdnconfig').
+   # policy: 'GitHub' | 'microsoft' | 'none'. Optional. The name of a well-known Microsoft policy. If no configuration file or list of tools is provided, the policy may instruct MSDO which tools to run. Default: GitHub.
+   # categories: string. Optional. A comma-separated list of analyzer categories to run. Values: 'secrets', 'code', 'artifacts', 'IaC', 'containers. Example: 'IaC,secrets'. Defaults to all.
+   # languages: string. Optional. A comma-separated list of languages to analyze. Example: 'javascript,typescript'. Defaults to all.
+   # tools: string. Optional. A comma-separated list of analyzer tools to run. Values: 'bandit', 'binskim', 'eslint', 'templateanalyzer', 'terrascan', 'trivy'.
+```
+
 The following **GDN_RUN_** options are pending release and can be referenced from the `release/vNext` branch:
 ```yaml
 - uses:microsoft/security-devops-action@release/vNext
@@ -15,7 +31,7 @@ This section contains all of the direct input options to MSDO.
 There are a few ways to configure MSDO:
 
 
-1. Passing Cli arguments either on the command line or through the varions integrated interfaces (AzDO, GitHub, etc.)
+1. Passing Cli arguments either on the command line or through the various integrated interfaces (AzDO, GitHub, etc.)
     1. Easiest and most accessible way
     1. Great for reuse between team members and local/remote runs
 1. Using **environment variables**

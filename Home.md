@@ -72,40 +72,6 @@ steps:
     gdn_run_outputbaseline: '<filePath>'
 ```
 
-
-### Azure DevOps variables
-
-
-Command Option variables can be set within a [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
-
-
-They can be set as top level environment variables in the build:
-```yaml
-variables:
-  <key>: '<value>'
-
-
-job:
-  ...
-```
-
-
-Or on the build task itself.
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps
-  env:
-    <key>: '<value>'
-```
-
-Here is an example action to configure the output-baseline option for the Run command:
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps
-  env:
-    gdn_run_outputbaseline: '<filePath>'
-```
-
 ### Environment Variables
 
 
@@ -163,7 +129,7 @@ There are a few ways configure tool inputs:
 
 1. Creating a **\*.gdnconfig file** to save configurations
     1. Great for reuse between team members and local/remote runs
-    1. Can save multiple tool configurations in a single file to run all configurations with `guardian run -c <*.gdnconfig file path>`
+    1. Can save multiple tool configurations in a single file to run all configurations. See the tool arguments section for additional details on defining .gdnconfig files.
 1. Using **environment variables**
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
@@ -193,35 +159,6 @@ Here' an example action to configure the targets CLI option for eslint:
 ```yaml
 steps:
 - uses: microsoft/security-devops-action
-  env:
-    eslint_targets: '**/*.js'
-```
-
-<h3>How to configure tools in Azure DevOps</h3>
-
-Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
-
-They can be set as top level environment variables in the build:
-```yaml
-variables:
-  <key>: '<value>'
-
-job:
-  ...
-```
-
-Or on the build task itself.
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps@1
-  env:
-    <key>: '<value>'
-```
-
-Here' an example action to configure the targets CLI option for eslint:
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps@1
   env:
     eslint_targets: '**/*.js'
 ```

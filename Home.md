@@ -2,7 +2,7 @@
 
 Note: This page describes how to configure the MSDO Action for GitHub workflows. For Azure DevOps task configuration, please see [here](https://github.com/microsoft/security-devops-azdevops/wiki).
 
-# How to configure Microsoft Security DevOps(MSDO) commands
+# How to Configure Microsoft Security DevOps (MSDO) Action
 
 ### MSDO Action Configuration
 

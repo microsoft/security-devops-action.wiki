@@ -19,61 +19,6 @@ steps:
    # tools: string. Optional. A comma-separated list of analyzer tools to run. Values: 'bandit', 'binskim', 'eslint', 'templateanalyzer', 'terrascan', 'trivy'.
 ```
 
-The following **GDN_RUN_** options are pending release and can be referenced from the `release/vNext` branch:
-```yaml
-- uses:microsoft/security-devops-action@release/vNext
-  env:
-    gdn_run_...: '<value>'
-```
-
-This section contains all of the direct input options to MSDO.
-
-
-There are a few ways to configure MSDO:
-
-
-1. Passing Cli arguments either on the command line or through the various integrated interfaces (AzDO, GitHub, etc.)
-    1. Easiest and most accessible way
-    1. Great for reuse between team members and local/remote runs
-1. Using **environment variables**
-    1. Great for quick configurations in build pipelines
-    1. They follow the format `[GDN_]<CommandName>_<ArgumentId>`, where `GDN_` is optional and `CommandName` and `ArgumentId` are defined by the MSDO Cli specification.
-
-
-### GitHub variables
-
-
-Command Option variables can be set within a [GitHub Workflow](https://docs.github.com/en/get-started/getting-started-with-git/git-workflows).
-
-
-They can be set as top level environment variables in the build:
-```yaml
-env:
-  <key>: '<value>'
-
-
-job:
-  ...
-```
-
-
-Or on the action itself.
-```yaml
-steps:
-- uses: microsoft/security-devops-action
-  env:
-    <key>: '<value>'
-```
-
-
-Here is an example action to configure the output-baseline option for the Run command:
-```yaml
-steps:
-- uses: microsoft/security-devops-action
-  env:
-    gdn_run_outputbaseline: '<filePath>'
-```
-
 ### Environment Variables
 
 
@@ -119,10 +64,6 @@ steps:
 | --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
 
-# How to configure analyzers
-
-The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target. 
-
 <h2>Tool options</h2>
 
 This section contains all of the direct input options to tools (aka. analyzers).
@@ -135,6 +76,8 @@ There are a few ways configure tool inputs:
 1. Using **environment variables**
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
+
+The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target. 
 
 <h3>How to configure tools in GitHub</h3>
 

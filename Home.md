@@ -4,7 +4,7 @@ Note: This page describes how to configure the MSDO Action for GitHub workflows.
 
 # How to Configure Microsoft Security DevOps (MSDO) Action
 
-### MSDO Action Configuration
+<h2>MSDO Action Configuration</h2>
 
 ```yaml
 steps:

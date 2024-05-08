@@ -8,8 +8,8 @@ Note: This page describes how to configure the MSDO Action for GitHub workflows.
 
 ```yaml
 steps:
- - name: Run Microsoft Security DevOps Analysis
-   uses: microsoft/security-devops-action@v1
+ - name: Run Microsoft Security DevOps
+   uses: microsoft/security-devops-action@latest
    id: msdo
  # with:
    # config: string. Optional. A file path to an MSDO configuration file ('*.gdnconfig'). See 'Tool Options' for additional configuration instructions.

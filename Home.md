@@ -11,13 +11,13 @@ steps:
  - name: Run Microsoft Security DevOps Analysis
    uses: microsoft/security-devops-action@v1
    id: msdo
-   with:
-   # config: string. Optional. A file path to an MSDO configuration file ('*.gdnconfig').
-   # policy: 'GitHub' | 'microsoft' | 'none'. Optional. The name of a well-known Microsoft policy. If no configuration file or list of tools is provided, the policy may instruct MSDO which tools to run. Default: GitHub.
+ # with:
+   # config: string. Optional. A file path to an MSDO configuration file ('*.gdnconfig'). See 'Tool Options' for additional configuration instructions.
+   # policy: 'GitHub' | 'microsoft' | 'none'. Optional. The name of a well-known Microsoft policy to determine which tools/checks to run. If no configuration file or list of tools is provided, the policy may instruct MSDO which tools to run. Default: GitHub.
    # categories: string. Optional. A comma-separated list of analyzer categories to run. Values: 'code', 'artifacts', 'IaC', 'containers'. Example: 'IaC, containers'. Defaults to all.   
    # languages: string. Optional. A comma-separated list of languages to analyze. Example: 'javascript,typescript'. Defaults to all.
-   # tools: string. Optional. A comma-separated list of analyzer tools to run. Values: 'antimalware' (Windows only), 'bandit', 'binskim', 'eslint', 'templateanalyzer', 'terrascan', 'trivy'.
-   env:
+   # tools: string. Optional. A comma-separated list of analyzer tools to run. Values: 'antimalware' (Windows only), 'bandit', 'binskim', 'checkov', 'eslint', 'templateanalyzer', 'terrascan', 'trivy'.
+ # env:
    # environment variable configurations. Optional.
 ```
 
@@ -80,7 +80,7 @@ There are a few ways configure tool inputs:
 
 The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `GitHub` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target. 
 
-<h3>How to configure tools in GitHub</h3>
+<h3>Configuring environment variables for tool configuration in GitHub</h3>
 
 Tool variables can be set within [GitHub Workflows](https://docs.github.com/en/get-started/getting-started-with-git/git-workflows).
 
@@ -114,6 +114,7 @@ steps:
 1. [AntiMalware](#AntiMalware-options)
 1. [Bandit](#Bandit-options)
 1. [BinSkim](#BinSkim-options)
+1. [Checkov](#Checkov-options)
 1. [ESLint](#ESLint-options)
 1. [TemplateAnalyzer](#TemplateAnalyzer-options)
 1. [Terrascan](#Terrascan-options)
@@ -372,6 +373,84 @@ An extensible open source JavaScript linting utility used to find problematic pa
   ]
 }
 ```
+
+## Checkov options
+
+**Short description:**  
+An Infrastructure-as-Code (IaC) security analyzer for multi-cloud template types.
+
+**Long description:**  
+Checkov is a static code analysis tool for infrastructure as code (IaC).
+
+It scans cloud infrastructure provisioned using Terraform, Terraform plan, Cloudformation, AWS SAM, Kubernetes, Helm charts, Kustomize, Dockerfile, Serverless, Bicep, OpenAPI or ARM Templates and detects security and compliance misconfigurations using graph-based scanning.
+
+<h3>Checkov gdnconfig sample</h3>
+
+```json
+{
+  "tools": [
+    {
+      "tool": {
+        "name": "Checkov",
+        "version": "Latest"
+      },
+      "arguments": {
+        "SkipPath": "",
+        "Directory": "",
+        "File": "",
+        "ExternalChecksDir": "",
+        "List": "true",
+        "Framework": "",
+        "SkipFramework": "",
+        "Check": "",
+        "SkipCheck": "",
+        "HardFailOn": "",
+        "DownloadExternalModules": "",
+        "ExternalModulesDownloadPath": "",
+        "ConfigFile": "",
+        "CreateConfig": "",
+        "ShowConfig": "true",
+        "CreateBaseLine": "",
+        "Baseline": "",
+        "NoFailOnCrash": "",
+        "EnableSecretScanAllFiles": "false",
+        "BlockListSecretScan": "",
+        "Quiet": "false",
+        "Help": "",
+        "Version": ""
+      }
+    }
+  ]
+}
+```
+
+<h3>Checkov Environment Variables</h3>
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| SkipPath | GDN_CHECKOV_SKIPPATH | Path (file or directory) to skip, using regular expression logic, relative to the current working directory. Word boundaries are not implicit; i.e., specifying “dir1” will skip any directory or subdirectory named “dir1”. Can be specified multiple times. |
+| Directory | GDN_CHECKOV_DIRECTORY | IaC root directory (can not be used together with --file). |
+| File | GDN_CHECKOV_FILE | File to scan (can not be used together with --directory). With this option, Checkov will attempt to filter the runners based on the file type. For example, if you specify a “.tf” file, only the terraform and secrets frameworks will be included. You can further limit this (e.g., skip secrets) by using the --skip-framework argument. |
+| ExternalChecksDir | GDN_CHECKOV_EXTERNALCHECKSDIR | Directory for custom checks to be loaded. Can be repeated. |
+| List | GDN_CHECKOV_LIST | List all checks that Checkov is scanning for. |
+| Framework | GDN_CHECKOV_FRAMEWORK | Filter scan to run only on specific infrastructure code frameworks. |
+| SkipFramework | GDN_CHECKOV_SKIPFRAMEWORK | Filter scan to skip specific infrastructure as code frameworks. This will be included automatically for some frameworks if system dependencies are missing. Add multiple frameworks using spaces. |
+| Check | GDN_CHECKOV_CHECK | Checks to run; any other checks will be skipped. Enter one or more items separated by commas. Each item will be a Checkov check ID (CKV_AWS_123). |
+| SkipCheck | GDN_CHECKOV_SKIPCHECK | Checks to skip; any other checks will not be run. Enter one or more items separated by commas. Each item will be a Checkov check ID |
+| HardFailOn | GDN_CHECKOV_HARDFAILON | Exits with a non-zero exit code for specified checks. Enter one or more items separated by commas. Each item will be a Checkov check ID (CKV_AWS_123). --hard-fail-on takes precedence in a tie with skip check. |
+| DownloadExternalModules | GDN_CHECKOV_DOWNLOADEXTERNALMODULES | Download external terraform modules from public git repositories and terraform registry |
+| ExternalModulesDownloadPath | GDN_CHECKOV_EXTERNALMODULESDOWNLOADPATH | Set the path for the download external terraform modules. |
+| ConfigFile | GDN_CHECKOV_CONFIGFILE | Path to the Checkov configuration YAML file. |
+| CreateConfig | GDN_CHECKOV_CREATECONFIG | Takes the current command line args and writes them out to a config file at the given path. |
+| ShowConfig | GDN_CHECKOV_SHOWCONFIG | Prints all args and config settings and where they came from (e.g., command line, config file, environment variable or default). |
+| CreateBaseLine | GDN_CHECKOV_CREATEBASELINE | Alongside outputting the findings, save all results to .checkov.baseline file so future runs will not re-flag the same noise. Works only with --directory flag. |
+| Baseline | GDN_CHECKOV_BASELINE | Use a .checkov.baseline file to compare current results with a known baseline. Report will include only failed checks that are new with respect to the provided baseline. |
+| NoFailOnCrash | GDN_CHECKOV_NOFAILONCRASH | Return exit code 0 instead of 2 which indicates a failure in the integration with the platform. |
+| EnableSecretScanAllFiles | GDN_CHECKOV_ENABLESECRETSCANALLFILES | Enable secret scan to scan all type of file. |
+| BlockListSecretScan | GDN_CHECKOV_BLOCKLISTSECRETSCAN | List of files to filter out in the secret scanner. |
+| Quiet | GDN_CHECKOV_QUIET | For the CLI output, display only failed checks. Also disables progress bars. |
+| Help | GDN_CHECKOV_HELP | show a help message and exit. |
+| Version | GDN_CHECKOV_VERSION | show program's version number and exit |
 
 ### ESLint Environment Variables
 

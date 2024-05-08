@@ -65,7 +65,7 @@ steps:
 | --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
 
-<h2>Tool options</h2>
+<h2>Tool configuration options</h2>
 
 This section contains all of the direct input options to tools (aka. analyzers).
 

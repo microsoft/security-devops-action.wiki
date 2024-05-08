@@ -21,7 +21,7 @@ steps:
    # environment variable configurations. Optional.
 ```
 
-### Environment Variables
+### Action Environment Variables
 
 
 | Argument name | Environment variable name | Description |

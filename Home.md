@@ -396,7 +396,7 @@ It scans cloud infrastructure provisioned using Terraform, Terraform plan, Cloud
       },
       "arguments": {
         "SkipPath": "",
-        "Directory": "",
+        "TargetDirectory": "",
         "File": "",
         "ExternalChecksDir": "",
         "List": "true",

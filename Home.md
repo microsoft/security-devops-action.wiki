@@ -64,6 +64,8 @@ steps:
 | --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
 | --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
+| --succeed-on-no-tools| GDN_RUN_SUCCEEDONNOTOOLS | Exit with a success code in the event no applicable tools are found. |
+| --include-failed-tools| GDN_RUN_INCLUDEFAILEDTOOLS | Configures MSDO to include failed tool executions in the resulting sarif output. |
 
 <h2>Tool configuration options</h2>
 

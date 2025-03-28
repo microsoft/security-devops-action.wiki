@@ -40,7 +40,7 @@ steps:
 | --suppression-file | GDN_RUN_SUPPRESSIONFILE | The suppression file(s) to load suppressions from. Use absolute paths, or file names(under the Processed Results Folder). Multiple entries supported. Extension can be ommited (will always be set to gdnsuppress). If --suppression-set is used but not --suppression-file, the default suppression file will be used (.gdnsuppress under the .gdn folder). |
 | --disable-flighting | GDN_RUN_DISABLEFLIGHTING | Disable flighting of rules. In-flight rules will show a message but will not break. When this option is enabled, all rules will break as usual. |
 | --preview-flighting | GDN_RUN_PREVIEWFLIGHTING | Preview rules behavior on a specific date. In flight rules will break if specified date is set after expiration date. Format ISO-8601 yyyy-mm-dd |
-| --policy | GDN_RUN_POLICY | The name of the policy to install and use. |
+| --policy | GDN_RUN_POLICY | The name of the policy to install and use. Refer to [Policy Rules](https://github.com/microsoft/security-devops-action/wiki/Default-Scanner-Configuration-Policies) for more information |
 | --policy-file-path | GDN_RUN_POLICYFILEPATH | The file path to a MSDO Policy file to use. Must be used with GDN_RUN_POLICY: 'none' |
 | --min-severity | GDN_RUN_MINSEVERITY | The name of the minimum severity log level to break on. Any results in this severity or ranked as more severe will cause a break. Default: Error |
 | --update-baseline | GDN_RUN_UPDATEBASELINE | (Alias for --output-baseline) Specify the name of a baseline to be created or updated with the breaking results. If update-baseline-file is not specified, then the file .gdnbaselines(under the .gdn folder) will be used.This does not affect the return value of break.The --fast option prevents this option. |

@@ -1,16 +1,6 @@
 # Default Scanner Configuration Policies
 
-This page describes the default policies used to configure scanners in our security scanning pipelines.
-
-## Policy: GitHub
-
-All scanners follow a standard default rule level unless overridden. The global default rule level is set to:
-
-```
-Default Rule Level: Warning
-```
-
-Below is the list of scanners and their default configuration settings:
+This page describes the default policies used to configure scanners in our security scanning pipelines. Below is the list of scanners and their default configuration settings:
 
 
 
